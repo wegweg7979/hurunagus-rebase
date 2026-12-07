@@ -26,6 +26,32 @@ sudo ./hurubase --rollback                                        # back to the 
 ```
 
 
+## Known addresses
+
+The target is always an image address — `registry/owner/name[:tag]`; a bare name
+is rejected, because the address is what gets resolved, pinned by digest and
+rebased onto. `--list` prints the ones whose desktop this tool already knows
+about; those get the desktop-specific warnings, the session name and the
+never-clobber list.
+
+| Address | Desktop | Display manager |
+|---|---|---|
+| `ghcr.io/wegweg7979/hurunagus-hyprland:latest` *(flagship)* | Hyprland + Omarchy | SDDM |
+| `ghcr.io/wegweg7979/hurunagus-ublue:latest` | niri + DMS | greetd |
+| `ghcr.io/wegweg7979/hurunagus-silverblue:latest` | niri + DMS | GDM |
+| `ghcr.io/zirconium-dev/zirconium:latest` | niri + DMS | greetd |
+| `ghcr.io/zirconium-dev/zirconium-jackrabbit:latest` | niri + DMS (gaming) | greetd |
+| `ghcr.io/ublue-os/bluefin:latest` | GNOME | GDM |
+| `ghcr.io/ublue-os/silverblue-main:latest` | GNOME | GDM |
+| `ghcr.io/ublue-os/bazzite:latest` | KDE Plasma | SDDM |
+| `ghcr.io/ublue-os/bazzite-gnome:latest` | GNOME | GDM |
+| `ghcr.io/ublue-os/aurora:latest` | KDE Plasma | SDDM |
+| `ghcr.io/ublue-os/kinoite-main:latest` | KDE Plasma | SDDM |
+
+Any other address works too, minus the desktop-specific knowledge. Refused by
+design: every `*-nvidia*` image, and the retired `hurunagus`,
+`hurunagus-umbriel` and `hurunagus-hyprland-dms` images.
+
 ## What it never does
 
 Deletes anything. Prunes a deployment. Edits `/etc/containers/policy.json` or
