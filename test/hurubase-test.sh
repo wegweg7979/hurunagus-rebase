@@ -339,8 +339,9 @@ reset_state
 t "--list-refs prints exactly the known addresses, one per line"
 run --list-refs
 assert_rc 0
-[[ $(printf '%s\n' "$OUT" | wc -l) == 11 ]] && ok || bad "expected 11 addresses, got $(printf '%s\n' "$OUT" | wc -l)"
+[[ $(printf '%s\n' "$OUT" | wc -l) == 12 ]] && ok || bad "expected 12 addresses, got $(printf '%s\n' "$OUT" | wc -l)"
 assert_contains "ghcr.io/wegweg7979/hurunagus-hyprland:latest"
+assert_contains "ghcr.io/wegweg7979/arch-bootc-omarchy:latest"
 assert_contains "ghcr.io/ublue-os/kinoite-main:latest"
 assert_not_contains "nvidia"
 assert_not_contains "TARGET"

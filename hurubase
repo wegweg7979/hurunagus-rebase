@@ -181,6 +181,7 @@ confirm() {
 variant_names() {
   printf '%s\n' \
     hurunagus-hyprland hurunagus-ublue hurunagus-silverblue \
+    arch-bootc-omarchy \
     zirconium zirconium-jackrabbit \
     bluefin bazzite bazzite-gnome aurora kinoite ublue-silverblue
 }
@@ -216,6 +217,15 @@ variant_load() {
     V_APPLY="rpm-ostree"
     V_DESC="Hurunagus Silverblue (BlueBuild) — niri + DMS on the GNOME base"
     V_NOTES=$'greetd is commented out in the recipe, so the base image\'s GDM is what greets you.\nPublished F44 tags: confirm the target is not older than the running system before rebasing.'
+    ;;
+  arch-bootc-omarchy)
+    V_REF="ghcr.io/wegweg7979/arch-bootc-omarchy:latest"
+    V_DE="Hyprland + Omarchy"
+    V_DM="greetd"
+    V_SESSION=""
+    V_APPLY="bootc"
+    V_DESC="Hurunagus Arch Omarchy — Arch Linux bootc (composefs-native) with the full Omarchy 4.6.3 payload"
+    V_NOTES=$'Composefs-native bootc image: no ostree prepare-root.conf and no rpm-ostree path to it — apply with bootc switch from a bootc host.\nFirst boot differs: greetd shows the Hyprland splash greeter (no SDDM), and first-boot Omarchy provisioning (pacman keyring + hardware queue) takes minutes.\nNo human user is baked in — create one after install (useradd -m).\nUnsigned systemd-boot; Secure Boot requires the sealed variant.'
     ;;
   zirconium)
     V_REF="ghcr.io/zirconium-dev/zirconium:latest"
@@ -749,9 +759,13 @@ preflight() {
   fi
 
   # ---- version direction --------------------------------------------------
+  # arch-bootc-omarchy is not a Fedora image: its version major (4.6.3, from
+  # Omarchy) is not comparable to a Fedora VERSION_ID (45 etc.), so the
+  # Fedora-direction warning below would misfire as a bogus BACKWARDS
+  # downgrade when rebasing to it — skip the check for that row.
   running_major=$(os_release_value VERSION_ID)
   target_major=$(major_of_version "$T_VERSION")
-  if [[ -n $target_major && -n $running_major && $target_major != "$running_major" ]]; then
+  if [[ $V_NAME != arch-bootc-omarchy && -n $target_major && -n $running_major && $target_major != "$running_major" ]]; then
     if ((target_major > running_major)); then
       add_warning "target is Fedora $target_major, you are on Fedora $running_major: this is a MAJOR version upgrade, not a routine update."
     else

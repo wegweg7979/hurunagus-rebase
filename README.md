@@ -39,6 +39,7 @@ never-clobber list.
 | `ghcr.io/wegweg7979/hurunagus-hyprland:latest` *(flagship)* | Hyprland + Omarchy | SDDM |
 | `ghcr.io/wegweg7979/hurunagus-ublue:latest` | niri + DMS | greetd |
 | `ghcr.io/wegweg7979/hurunagus-silverblue:latest` | niri + DMS | GDM |
+| `ghcr.io/wegweg7979/arch-bootc-omarchy:latest` | Hyprland + Omarchy | greetd |
 | `ghcr.io/zirconium-dev/zirconium:latest` | niri + DMS | greetd |
 | `ghcr.io/zirconium-dev/zirconium-jackrabbit:latest` | niri + DMS (gaming) | greetd |
 | `ghcr.io/ublue-os/bluefin:latest` | GNOME | GDM |
